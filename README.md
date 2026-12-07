@@ -274,7 +274,11 @@ Issue → rama → commits → Pull Request → CI (secretos → build/pruebas �
 | [`cd.yml`](.github/workflows/cd.yml) | CI exitoso sobre `main` | 1) Publica la imagen en `ghcr.io` (tags `latest` y SHA) · 2) descarga esa imagen, la ejecuta con PostgreSQL y comprueba `/actuator/health` → la versión queda **lista para despliegue** · 3) *(opcional, si `RENDER_ENABLED=true`)* llama al Deploy Hook de Render y verifica en `/actuator/info` el commit desplegado. |
 | [`release.yml`](.github/workflows/release.yml) | tag `vX.Y.Z` | Compila, prueba y crea el GitHub Release con el JAR adjunto. |
 
-## Despliegue en la nube (listo para desplegar)
+## Despliegue en la nube
+
+**En producción:** https://sistema-biblioteca-no8k.onrender.com · Swagger: https://sistema-biblioteca-no8k.onrender.com/swagger-ui.html
+
+### Cómo se desplegó
 
 Cada versión de `main` queda publicada y probada como imagen en **GitHub Container Registry**:
 
@@ -282,7 +286,7 @@ Cada versión de `main` queda publicada y probada como imagen en **GitHub Contai
 docker pull ghcr.io/fernadolizarragameza2903/sistemadebiblioteca:latest
 ```
 
-`render.yaml` deja definida la plataforma (Blueprint de Render): un web service Docker y una base PostgreSQL, ambos del plan gratuito. Las credenciales de la BD las genera Render y llegan como variables de entorno. Para activar el despliegue automático:
+`render.yaml` deja definida la plataforma (Blueprint de Render): un web service Docker y una base PostgreSQL, ambos del plan gratuito. Las credenciales de la BD las genera Render y llegan como variables de entorno. Pasos (el despliegue se hace con *Manual Deploy* en Render; el Deploy Hook de los pasos 3–5 es opcional):
 
 1. Render → **New → Blueprint** → elegir este repositorio → **Apply**.
 2. Crear el esquema una sola vez con la *External Database URL* de Render:

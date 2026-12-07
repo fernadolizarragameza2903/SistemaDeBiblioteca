@@ -56,10 +56,10 @@ Escala de estimación: Fibonacci (1, 2, 3, 5, 8). Prioridad MoSCoW: **M** (Must)
 | HU-13 | (Bug de seguridad) No exponer credenciales en el repositorio | `.env` ignorado, `.env.example`, Gitleaks | 2 | M | #21 · PR #24 | 3 | Hecho |
 | HU-14 | Como equipo queremos entrega continua a la nube | `cd.yml`: GHCR → verificación → Render; `render.yaml`; `release.yml` | 5 | M | #22 · PR #27 #30 | 3 | Hecho |
 | HU-15 | Como equipo queremos pruebas unitarias del módulo libro | 8 pruebas en `LibroServiceTest` | 3 | S | #16 · PR #28 | 3 | Hecho |
-| HU-16 | Como integrador quiero documentación OpenAPI/Swagger siempre actualizada | `/swagger-ui.html`, `/v3/api-docs`, verificado en CI | 3 | M | PR `feature/swagger-openapi-despliegue` | 4 | Hecho |
-| HU-17 | Como usuario quiero que los datos incorrectos se rechacen con 400 y no con error 500 | JSON mal formado e id inválido → 400; 7 pruebas REST | 2 | M | PR `feature/swagger-openapi-despliegue` | 4 | Hecho |
-| HU-18 | Como docente quiero acceder a la app por una URL pública | Render Live, `/actuator/health` UP, CD verde | 5 | M | (crear issue al desplegar) | 4 | En progreso |
-| HU-19 | Como equipo queremos la documentación técnica final | Informe, guía de despliegue, Scrum, PPT en `docs/` | 3 | M | #12 #14 #15 | 4 | En progreso |
+| HU-16 | Como integrador quiero documentación OpenAPI/Swagger siempre actualizada | `/swagger-ui.html`, `/v3/api-docs`, verificado en CI | 3 | M | PR #32 | 4 | Hecho |
+| HU-17 | Como usuario quiero que los datos incorrectos se rechacen con 400 y no con error 500 | JSON mal formado e id inválido → 400; 7 pruebas REST | 2 | M | PR #32 | 4 | Hecho |
+| HU-18 | Como docente quiero acceder a la app por una URL pública | Render Live, `/actuator/health` UP, imagen verificada por el CD | 5 | M | PR #32 · Render | 4 | Hecho |
+| HU-19 | Como equipo queremos la documentación técnica final | Informe técnico, guía de despliegue, Scrum y PPT | 3 | M | #12 #14 #15 | 4 | Hecho |
 | HU-20 | Como lector quiero ver el catálogo paginado | `?page=&size=` en `/api/libros` | 3 | C | #17 | Futuro | Backlog |
 | HU-21 | Como usuario quiero iniciar sesión según mi rol | Login, ADMIN/BIBLIOTECARIO/LECTOR | 8 | C | — | Futuro | Backlog |
 | HU-22 | Como lector quiero reservar un libro sin stock | Cola de reservas | 5 | C | — | Futuro | Backlog |
@@ -103,9 +103,9 @@ Gráficos (en `docs/img/`): `burndown.png` (burndown del Product Backlog) y `vel
 | Etiquetar controladores por módulo (`@Tag`) | HU-16 | Fernando R. | Hecho |
 | Manejar JSON mal formado e id inválido (400) | HU-17 | Jairo | Hecho |
 | `ApiRestTest` (7 pruebas) y smoke test del CI | HU-16/17 | Jairo | Hecho |
-| Aplicar Blueprint en Render y cargar el esquema | HU-18 | Fernando L. | Pendiente |
-| Configurar environment `production` y probar CD | HU-18 | Fernando L. | Pendiente |
-| Informe técnico, guía de despliegue, PPT | HU-19 | Los 3 | Hecho (revisar) |
+| Aplicar Blueprint en Render y cargar el esquema | HU-18 | Fernando L. | Hecho |
+| Verificar CD (imagen en GHCR) tras el merge del PR #32 | HU-18 | Fernando L. | Hecho |
+| Informe técnico, guía de despliegue, PPT | HU-19 | Los 3 | Hecho |
 | Tag `v0.5.0` y Release | HU-18 | Jairo | Pendiente |
 
 ---
@@ -151,3 +151,20 @@ Una HU está **Hecha** cuando:
 - [ ] Si toca la API, aparece correctamente en Swagger.
 - [ ] README/CHANGELOG actualizados.
 - [ ] El issue está cerrado y la tarjeta en **Finalizada**.
+
+---
+
+## 8. Enlaces del proyecto
+
+| Recurso | Enlace |
+|---------|--------|
+| Aplicación en la nube | https://sistema-biblioteca-no8k.onrender.com |
+| Swagger UI | https://sistema-biblioteca-no8k.onrender.com/swagger-ui.html |
+| Especificación OpenAPI | https://sistema-biblioteca-no8k.onrender.com/v3/api-docs |
+| Salud / versión desplegada | https://sistema-biblioteca-no8k.onrender.com/actuator/health · https://sistema-biblioteca-no8k.onrender.com/actuator/info |
+| Repositorio | https://github.com/fernadolizarragameza2903/SistemaDeBiblioteca |
+| Issues | https://github.com/fernadolizarragameza2903/SistemaDeBiblioteca/issues?q=is%3Aissue |
+| Pull Requests | https://github.com/fernadolizarragameza2903/SistemaDeBiblioteca/pulls?q=is%3Apr |
+| Milestones | https://github.com/fernadolizarragameza2903/SistemaDeBiblioteca/milestones?state=closed |
+| Actions (CI/CD) | https://github.com/fernadolizarragameza2903/SistemaDeBiblioteca/actions |
+| Releases y tags | https://github.com/fernadolizarragameza2903/SistemaDeBiblioteca/tags |

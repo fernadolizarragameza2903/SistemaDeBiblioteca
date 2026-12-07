@@ -1,5 +1,7 @@
 # Guía de ejecución y despliegue — Sistema de Biblioteca
 
+**Estado: desplegado.** URL pública: https://sistema-biblioteca-no8k.onrender.com · Swagger: https://sistema-biblioteca-no8k.onrender.com/swagger-ui.html
+
 Proyecto final · Herramientas de Desarrollo (100000S61T) · Grupo 04
 
 Este documento lista **todo lo que se necesita** y **todos los pasos**, en orden, para pasar de "código en GitHub" a "aplicación funcionando con URL pública", que es lo que pide la sustentación (punto 6 y desafío práctico 2).
@@ -15,7 +17,7 @@ Este documento lista **todo lo que se necesita** y **todos los pasos**, en orden
 | 3 | Mergear el PR `feature/swagger-openapi-despliegue` (CI en verde + 1 aprobación) | revisor | 10 min | [ ] |
 | 4 | Crear la cuenta de Render con GitHub y aplicar el Blueprint `render.yaml` | Fernando L. | 15 min | [ ] |
 | 5 | Cargar el esquema y los datos en la BD de Render (una sola vez) | Fernando L. | 5 min | [ ] |
-| 6 | Configurar en GitHub el environment `production` (secreto) y 2 variables de repositorio | Fernando L. | 5 min | [ ] |
+| 6 | (Opcional, no usado) Deploy Hook para despliegue automático desde GitHub | — | 5 min | — |
 | 7 | Probar el CD: `workflow_dispatch` de CD o un merge a `main` | Fernando R. | 15 min | [ ] |
 | 8 | Crear el tag `v0.5.0` → Release automático | Jairo | 5 min | [ ] |
 | 9 | Ensayar las 2 demostraciones en la URL pública | los 3 | 20 min | [ ] |
@@ -143,7 +145,10 @@ docker run --rm -v "$PWD/database:/db" postgres:16-alpine \
 
 Render → `sistema-biblioteca` → **Environment** → `CORS_ALLOWED_ORIGINS` = la URL pública exacta (sin `/` al final) → **Save** (redeploy automático).
 
-### 3.4 Conectar el pipeline de CD con Render
+### 3.4 (Opcional — no lo usamos) Conectar el pipeline de CD con Render
+
+> Estado actual: **no está configurado**. El CD publica y verifica la imagen en cada merge; el despliegue en Render se hace con **Manual Deploy → Deploy latest commit**. Lo siguiente queda documentado por si se quiere automatizar.
+
 
 1. Render → `sistema-biblioteca` → **Settings → Deploy Hook** → copiar la URL (es secreta).
 2. GitHub → repositorio → **Settings → Environments → New environment** → nombre `production`.
@@ -200,7 +205,7 @@ En PowerShell usar `curl.exe` en lugar de `curl`, o hacerlo desde **Swagger UI**
 
 1. **15 minutos antes** abrir `https://APP/actuator/health`: en el plan Free el servicio se "duerme" tras 15 min sin tráfico y el primer acceso tarda ~1 min en despertar.
 2. Tener abiertas estas pestañas: URL pública · Swagger UI · GitHub (Issues, Projects, Pull requests, Actions, Releases, Packages) · Render (Events/Logs).
-3. Tener el PPT `docs/Presentacion-Sustentacion-Grupo04.pptx` y el guion `docs/03-Guion-Sustentacion.md`.
+3. Tener el PPT `docs/Presentacion-Sustentacion-Grupo04.pptx` y el guion de sustentación (en Documentos de la PC).
 4. Plan B si Render no responde: `docker compose up -d` en local con la misma imagen (`docker pull ghcr.io/fernadolizarragameza2903/sistemadebiblioteca:latest`).
 
 ---
