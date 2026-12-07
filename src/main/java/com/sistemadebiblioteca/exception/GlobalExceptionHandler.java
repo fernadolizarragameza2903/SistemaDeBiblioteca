@@ -5,10 +5,12 @@ import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -50,6 +52,19 @@ public class GlobalExceptionHandler {
             errores.put(error.getField(), error.getDefaultMessage());
         }
         return ResponseEntity.badRequest().body(errores);
+    }
+
+    // JSON mal formado o con tipos incorrectos (ej. "stock": "diez")
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<Map<String, String>> manejarJsonInvalido(HttpMessageNotReadableException exception) {
+        return crearRespuesta(HttpStatus.BAD_REQUEST, "El cuerpo de la solicitud no es un JSON valido o tiene tipos de dato incorrectos");
+    }
+
+    // Parametro de ruta con tipo incorrecto (ej. /api/libros/abc)
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<Map<String, String>> manejarTipoInvalido(MethodArgumentTypeMismatchException exception) {
+        return crearRespuesta(HttpStatus.BAD_REQUEST,
+                "El parametro '" + exception.getName() + "' tiene un valor invalido: " + exception.getValue());
     }
 
     private ResponseEntity<Map<String, String>> crearRespuesta(HttpStatus status, String mensaje) {

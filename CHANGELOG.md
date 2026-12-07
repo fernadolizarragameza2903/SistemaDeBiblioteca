@@ -3,6 +3,20 @@
 Todos los cambios relevantes del proyecto se registran aquí.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.5.0] - 2026-12-07
+
+Entrega final: documentación de la API, validaciones verificadas y despliegue en la nube.
+
+### Agregado
+- Documentación OpenAPI 3 y Swagger UI con springdoc-openapi (`/swagger-ui.html`, `/v3/api-docs`), agrupada por módulo.
+- Pruebas de la capa REST (`ApiRestTest`): especificación OpenAPI y códigos 400/404 ante datos incorrectos (27 pruebas en total).
+- Smoke test del CI ampliado: verifica Swagger y que datos inválidos respondan 400.
+- Carpeta `docs/` con guía de despliegue, Scrum y backlog, guion de sustentación, informe técnico y presentación.
+
+### Corregido
+- JSON mal formado (`"stock": "diez"`) o id no numérico (`/api/libros/abc`) devolvían 500; ahora responden 400 con mensaje.
+- Instrucciones de Render: `RENDER_ENABLED` debe ser variable de repositorio para que el job de despliegue se ejecute.
+
 ## [0.4.0] - 2026-11-18
 
 APF3 – Automatización y Cloud: seguimiento de incidentes, CI/CD y entrega lista para despliegue.

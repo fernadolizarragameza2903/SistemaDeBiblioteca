@@ -19,7 +19,10 @@ import com.sistemadebiblioteca.service.LibroService;
 
 import jakarta.validation.Valid;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 @RestController
+@Tag(name = "Libros", description = "Catalogo de libros: alta, consulta, edicion y baja logica")
 @RequestMapping("/api/libros")
 public class LibroController {
 

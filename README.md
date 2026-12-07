@@ -2,7 +2,7 @@
 
 Aplicación web y API REST para la gestión de una biblioteca: catálogo de libros y categorías, usuarios y préstamos. Construida con Spring Boot, Thymeleaf + Bootstrap 5 y PostgreSQL.
 
-**Versión actual:** `v0.4.0` — ver [CHANGELOG](CHANGELOG.md) · **Guía del equipo:** [CONTRIBUTING](CONTRIBUTING.md)
+**Versión actual:** `v0.5.0` — ver [CHANGELOG](CHANGELOG.md) · **Guía del equipo:** [CONTRIBUTING](CONTRIBUTING.md) · **Documentos de la entrega final:** [docs/](docs/README.md)
 
 ## Stack tecnológico
 
@@ -15,6 +15,7 @@ Aplicación web y API REST para la gestión de una biblioteca: catálogo de libr
 - **PostgreSQL 16** como base de datos relacional
 - **H2** para las pruebas automatizadas
 - **Thymeleaf + Bootstrap 5** para las vistas web (layout con fragmentos reutilizables)
+- **springdoc-openapi** para la documentación OpenAPI 3 / Swagger UI
 - **Maven Wrapper** para compilar y ejecutar sin instalar Maven
 
 ## Avance del proyecto
@@ -30,7 +31,8 @@ Aplicación web y API REST para la gestión de una biblioteca: catálogo de libr
 | Reservas               | Pendiente     | —                   |
 | Multas por retraso     | Pendiente     | —                   |
 | Vistas web (Thymeleaf + Bootstrap) | Completado    | `/`, `/libros`, `/categorias`, `/usuarios`, `/prestamos` |
-| Reportes               | Pendiente     | —                   |
+| Reportes               | Completado    | `/api/reportes/resumen` |
+| Documentación OpenAPI / Swagger | Completado | `/swagger-ui.html`, `/v3/api-docs` |
 
 
 ## Estructura del proyecto
@@ -159,6 +161,15 @@ Las pruebas usan H2 en memoria y no requieren PostgreSQL:
 ./mvnw test          # Linux/macOS
 ```
 
+## Documentación de la API (Swagger / OpenAPI)
+
+| URL | Contenido |
+|-----|-----------|
+| `/swagger-ui.html` | Swagger UI: probar cada endpoint con *Try it out* |
+| `/v3/api-docs` | Especificación OpenAPI 3 en JSON (importable en Postman) |
+
+La especificación la genera **springdoc-openapi** en cada arranque a partir de los controladores, DTOs y anotaciones de validación (`@NotBlank`, `@Min`…), así que siempre coincide con el código desplegado. La prueba `ApiRestTest` y el smoke test del CI fallan si la documentación deja de publicarse.
+
 ## Módulos y endpoints
 
 ### Libros — `/api/libros`
@@ -223,7 +234,7 @@ curl -X POST http://localhost:8080/api/prestamos \
 
 | Código | Cuándo                                                         |
 |--------|----------------------------------------------------------------|
-| 400    | Datos inválidos (validación) — devuelve el error por campo     |
+| 400    | Datos inválidos (validación) — devuelve el error por campo; JSON mal formado o id con formato incorrecto |
 | 404    | Recurso no encontrado                                          |
 | 409    | Duplicado (ISBN, email o nombre de categoría)                  |
 | 422    | Regla de negocio incumplida (sin stock, límite de préstamos…)  |
@@ -280,8 +291,10 @@ docker pull ghcr.io/fernadolizarragameza2903/sistemadebiblioteca:latest
      psql "<EXTERNAL_DATABASE_URL>" -f /db/01_schema.sql -f /db/02_data.sql
    ```
 3. En el servicio: **Settings → Deploy Hook** → copiar la URL. En `CORS_ALLOWED_ORIGINS` poner la URL pública.
-4. En GitHub → **Settings → Environments → production**: secreto `RENDER_DEPLOY_HOOK_URL` y variable `APP_URL` (URL pública, sin `/` final).
-5. Crear la variable `RENDER_ENABLED=true` en el environment `production`. Desde ese momento cada merge a `main` con CI en verde se despliega automáticamente.
+4. En GitHub → **Settings → Environments → production**: secreto `RENDER_DEPLOY_HOOK_URL`.
+5. En GitHub → **Settings → Secrets and variables → Actions → Variables** (de repositorio): `RENDER_ENABLED=true` y `APP_URL` (URL pública, sin `/` final). `RENDER_ENABLED` debe ser de repositorio porque se evalúa en el `if:` del job antes de entrar al environment. Desde ese momento cada merge a `main` con CI en verde se despliega automáticamente.
+
+Guía completa paso a paso: [docs/01-Pasos-Despliegue.md](docs/01-Pasos-Despliegue.md).
 
 ## Seguridad y configuración
 

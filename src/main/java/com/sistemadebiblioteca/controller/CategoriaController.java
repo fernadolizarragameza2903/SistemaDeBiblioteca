@@ -20,7 +20,10 @@ import com.sistemadebiblioteca.service.CategoriaService;
 
 import jakarta.validation.Valid;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 @RestController
+@Tag(name = "Categorias", description = "Clasificacion de libros con nombre unico")
 @RequestMapping("/api/categorias")
 public class CategoriaController {
 
