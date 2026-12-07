@@ -12,7 +12,10 @@ import jakarta.validation.Valid;
 
 import java.util.List;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 @RestController
+@Tag(name = "Usuarios", description = "Usuarios y bibliotecarios con contrasena cifrada (BCrypt)")
 @RequestMapping("/api/usuarios")
 public class UsuarioController {
 

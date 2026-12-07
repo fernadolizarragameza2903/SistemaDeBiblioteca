@@ -18,7 +18,10 @@ import com.sistemadebiblioteca.service.PrestamoService;
 
 import jakarta.validation.Valid;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 @RestController
+@Tag(name = "Prestamos", description = "Prestamos y devoluciones con control de stock y limite por usuario")
 @RequestMapping("/api/prestamos")
 public class PrestamoController {
 

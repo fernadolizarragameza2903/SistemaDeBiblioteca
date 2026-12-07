@@ -15,7 +15,10 @@ import com.sistemadebiblioteca.repository.LibroRepository;
 import com.sistemadebiblioteca.repository.PrestamoRepository;
 import com.sistemadebiblioteca.repository.UsuarioRepository;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 @RestController
+@Tag(name = "Reportes", description = "Indicadores generales de la biblioteca")
 @RequestMapping("/api/reportes")
 public class ReporteController {
 
